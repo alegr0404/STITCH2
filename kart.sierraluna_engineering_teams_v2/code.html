@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&amp;family=Cinzel:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400;0,700;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Space+Grotesk:wght@300;400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#353534",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary-container": "#00616d",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#595b5b",
+                        "on-primary-fixed-variant": "#594400",
+                        "on-primary": "#3e2e00",
+                        "tertiary": "#efefef",
+                        "secondary-container": "#00e3fd",
+                        "inverse-primary": "#735b17",
+                        "primary-fixed": "#ffdf92",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#4c4639",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#d3d3d3",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "on-secondary-fixed": "#001f24",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#e2c375",
+                        "primary-container": "#f0d080",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface-variant": "#cfc5b4",
+                        "on-secondary": "#00363d",
+                        "surface-tint": "#e2c375",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "primary": "#ffeeca",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "secondary": "#bdf4ff",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#00daf3",
+                        "outline": "#989080",
+                        "on-tertiary": "#2f3131",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "on-primary-container": "#6f5813",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Cinzel Decorative"],
+                        "interface": ["Cinzel"],
+                        "body": ["EB Garamond"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["Space Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .starfield {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(32, 31, 31, 0.6);
+            border-top: 1px solid rgba(240, 208, 128, 0.1);
+            border-left: 1px solid rgba(240, 208, 128, 0.1);
+        }
+        .scroll-progress {
+            height: 2px;
+            background: linear-gradient(90deg, #f0d080, #00e3fd);
+            width: 35%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface starfield font-body selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="bg-neutral-900/60 backdrop-blur-xl font-['Cinzel_Decorative'] uppercase tracking-widest docked full-width top-0 sticky border-b border-yellow-500/10 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-gradient-to-r after:from-yellow-400 after:to-cyan-400 shadow-2xl shadow-black/50 flex justify-between items-center w-full px-6 py-4 z-[100]">
+<div class="text-2xl font-black text-yellow-400 drop-shadow-[0_0_8px_rgba(240,208,128,0.4)]">KART.SIERRALUNA</div>
+<nav class="hidden md:flex items-center space-x-8 text-sm font-bold">
+<a class="text-yellow-400" href="#">Engineering</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">Races</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">Hangar</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">Telemetry</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="text-yellow-200 dark:text-yellow-100 text-xs tracking-widest opacity-80">A- A A+</span>
+<button class="material-symbols-outlined text-yellow-200">menu_open</button>
+</div>
+</header>
+<!-- Global Scroll Progress -->
+<div class="fixed top-[72px] left-0 w-full z-[90]">
+<div class="scroll-progress"></div>
+</div>
+<main class="flex-grow pt-12 pb-24 px-6 md:px-12 max-w-7xl mx-auto w-full">
+<!-- Section Header -->
+<div class="mb-16">
+<h1 class="font-headline text-5xl md:text-7xl text-primary-container mb-4 tracking-tighter italic">ENGINEERING_TEAMS</h1>
+<div class="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-secondary-container">
+<span class="w-12 h-px bg-secondary-container/30"></span>
+                PHASE 04: MECHANICAL SYNCHRONIZATION // ARCHITECTURAL VERIFICATION
+            </div>
+</div>
+<!-- Bento Grid of Team Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Team 01 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-001</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Crestfallen_Dynamics</h2>
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 text-[10px] font-mono tracking-widest border border-secondary-container/20">STATUS: CALIBRATING</span>
+</div>
+<!-- Gallery -->
+<div class="grid grid-cols-3 gap-2 aspect-[16/7]">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Close-up of high-performance racing kart engine with golden titanium bolts and carbon fiber housing in a dim workshop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSnwIlR8k4ve3EFMo28JELJZbK4zsl8w9NpT64vLRpqZa6KpB5imp2b3q7Ae62nKqCR8l4E6Q2dZP02RZlkrTId9J0X-ekUgK11lVq2LkraCI12FLhdGyjmlmWVXz6IDtrE2vhII3yummSUucPKEtruKZ57y2cksYG8AwiYhwnrPl3brk_hAKuFCSqN2T8jxpvGVjcljo5u3KDPsQWAqvlOVbjaeNVj9RPWR9hAS8Xly2tYwBUj5QHpliHS0gYsoikxwER-Cmg0G4"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 delay-75" data-alt="Macro shot of intricate metal gears and transmission system for a futuristic racing vehicle with cyan lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAbmRaIEuFVQ2hmhXc3v5ThwcYX9Sxy2fU698rYJd-_CdNh_-RN319YPou-cLLxVjhEywS82bVkprXbti-6tWnZ7cRNrLq_CrW6B7LBg60aIhhSrmEmdeVJvH4h3Y7vlpWx8c0kT6iD02wiGVEqR_GxL60ibpdBJyaxbWNfXXYl8gOhMe-6WO89Q2qSUCW7NCiYoZqBl1yKVq_DdIfDQ3ELzATuyEO1Ub7P8FogubndN8Zqag3dbZl7w0RGi5A3mgZ3dO4-Mjd28M"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 delay-150" data-alt="Professional mechanic hands adjusting a precision suspension component with laser guiding lines in a dark garage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHuKuLc8OgRGiWp6iXANqaTRdGtNokronVLEeZRsLEzvOUS93fBzmSr8-bA4ZSCMsIvMxF2oE5SVNKZ_hftigtWEtmhSaEwNJ11CScdJWxOuo0kTMsU77vm2MESncunb3-H50ayM3-wJK1lK0OCLI4tGcmOZS0CqKdWP4JyIFpYCPmStZ2o_Bd_12150KuAGh6LonoGdZ2s-Ti_9IJvsu720L4EnUKQUaLXor7QzDJlfPRkvwy7v3tz1RF-za9VXJ4gXh_GjyVDsk"/>
+</div>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">+0.04° RADIAL</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">112.4 NM @ 8.2K RPM</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+<!-- Team 02 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-002</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Void_Runners</h2>
+<span class="bg-primary-container/10 text-primary-container px-3 py-1 text-[10px] font-mono tracking-widest border border-primary-container/20">STATUS: STANDBY</span>
+</div>
+<!-- Gallery -->
+<div class="grid grid-cols-2 gap-2 aspect-[16/7]">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Technical drawing overlay on top of a physical kart chassis in a dark engineering laboratory with blue glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI8ebAjpGYDvl9G3CWkPFk-Jf6QIowN8BBwv7-92SEQwnMD-hM698hbeJeP7wE1s8385qgyJon_npgU1o-EPFbRm-TnJsoWN5EoY0zxBM_0U6zpdrxAYWsja0ebWZEdQrbioDaZDg6StbQQwf2Ury6d3sh_RR9AL20MCNpm1Qu_T_B2dxAadrrDSIxHIu_kIPiWMIsICfKCYqpB-RTLflBiRENin0rry8aOfddET5Sb7Qq-GWBgPcNR_2P7_z-vAMndwncbD8pOac"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 delay-100" data-alt="Industrial robot arm welding a metal frame for a high speed vehicle with bright sparks flying" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFI4I9P6Jvi632O0NFyypU2UqAB2D128i0d2vUuicAiib57mUWhkeMS0rLmYOpv2nPa-GGMXxxHLJjORc0YZs2Anu7OrstMPYwe1f_9u88PrgU5-WsYPYXEeWLhM4oR392fqKQYOlVPEVLJGhBnFawG523VCwfXX1Kt0XXC1Bi2WeIccltD-jpgSMr7zGpwC5_IQ3yagIneiKduINkJtdf3eu0zzfr-OuADH572W1DXPcXxmfBhSC84_YMzjsRqwF0LcnnzSC5cyE"/>
+</div>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">-0.12° NEUTRAL</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">PENDING_LINK</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+<!-- Team 03 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-003</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Ether_Works</h2>
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 text-[10px] font-mono tracking-widest border border-secondary-container/20">STATUS: OPTIMIZING</span>
+</div>
+<!-- Gallery -->
+<div class="grid grid-cols-4 gap-2 aspect-[16/7]">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Close-up of a racing steering wheel with various buttons and a digital display showing telemetry data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKgMXyw3mzYua8u4Fa53OMZ954hWDckv1AL25sGV-WngRaWk4hHGVTHgxDLfpUDl-bi-UbbclB2_cJEyuLgeACYMnPSWJgfUSUZ5Ok-BEL1LLTty07BILSV6U7Y3lK9V5BOFUO74ETCGu1c2mTBdvYkwZOCFsY8PSz1jJnP10E5PaLo7g0VEnbJpdlv0-xbN0uqa_splSool3V9Q3IXv7Q-yLax4_viFc7Ohw1UYrz-HGxZMRj8JxjmZMTIX4vFIn1uxJvJ3rQg50"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Clean workshop floor with a kart chassis on a stand and various precision tools organized on the wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9OpMaRK-_739wMbV2YBbYUcLUrrDgTEZFEpNR39k733X_OS7eIHVgAxSlRoCXP-KYWG0CB8bs5atZgNCLI6hk3jIl1aC8-NmusbXPH8PD7BeNbyT3MtJQ-ELi_IBB6sp7X0GzX_2SErK6uaBLt28KFmTwse7nOriOKA7mKtSDvwJbaS2-ans4VnTpDAUanmsOwaTrypl_jhHQJctavbbbr1Owrtrfvr9-mfMdc6ypN2EQP_8skFhLidUfj4UYgC24t6purhWSxIg"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Blue glowing light reflecting off a polished metal surface in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkW4EqWW5zamfkwTnSjzUpcOlXj1LG0HaIPg1lwWY1-y48NwTmS_7SisxmbulFV5yLsL9d3-oaWzPPI4M5nkDQCarKr41XeOG0I2LtLdbVQQX7aIhnNcnfIfIqNUZVd7YcWp-UL4P_EYaABGN3e5zTtT4jmAMRKCk2TGvDCyW4zGArpgtG4kdYbXMBzKbdG9VGVkL3kvHgwI0tsiTtxxNqkJQJa9LsXT6t9lIFwwi0vNeVBWWVkFDTDdqZdzjzDXorHWa8EDgf1L0"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="Macro of circuit board with glowing neon paths and microchips" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4geQmZaf1j_SAIhKGCtdpiAVMGqWrBOJTuvoyB5TQv01GL8m-SrM1FHlkrXcMXP2eq8bfdp629qAysO4VOrxqylevqeFvbdIcHJnLmcXQNOSO9z1IV00Y-QyIMOeiXEIgIToE2ZX4xC4HUMIYUZ-EhBpLthkvTq76ngy1VU500wfe7l-JDHmZ8M_RUS3ciJynowLs_9o0K6J9YlJpv4dtZ_US7FtukcwfJNS_EROzTUDMYhu8x7BIq0edhLXbylmCElA970Tb1Ac"/>
+</div>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">+0.00° ZERO</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">128.9 NM @ 9.1K RPM</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+<!-- Team 04 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-004</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Asphalt_Alchemists</h2>
+<span class="bg-error-container/20 text-error px-3 py-1 text-[10px] font-mono tracking-widest border border-error/20">STATUS: OVERLOAD</span>
+</div>
+<!-- Gallery -->
+<div class="grid grid-cols-2 gap-2 aspect-[16/7]">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Dramatic low angle shot of a racing car exhaust glowing red hot in a dark testing bay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9ym-Tp1De_A9YpJY8UzxAYVEiQMi9qH_pdofuIswD8DaiwvxloNTM_UKRGXg2y6C2GR6F3ee69woBKurBQgKOUybePSfZY1dsvIzLXS4wE1sCQ-NtQ-kjZJfr3ddXex68UnGVuO-ivhFFnhmiHgiBxwZt4ac8zG6EMlXJMucYPGkDQldtt1wfOibGx1rHVP_EirxBDbeuqiXT7WCn2qd1_i1LzHV99ta0mPpT80ZIZzP9yg6-CoVygjcdgXDACwjmUyWRPZaSWv4"/>
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 delay-100" data-alt="Precision digital calipers measuring a small metal component with digital readout glowing amber" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcCaj0Zlu7EIfErARR2_HKu-QQDqEOOaC5_smWIIOvbx1xjYlbiBZMNweb5NcgiIgxIhcmV_yY3-qt6YCEnzHTpKtBuoTctL4JpAOgbaQFfzuMH4yVkUxRQzDLH14r2yY6GWUql5kUJYAAbrRTw7h38ORDHtW8YzcCerYxVQ4tqhavBJ1SfQkI8LDsb_-5jv-oOxo84YHKmrLXKajVk-wHhR7JzvNmmJ7kqBsGb67Ut3qX3QnWKKEBAy1ag1mRkDyO7QYZYtA1j1g"/>
+</div>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">ERROR_READ_FAIL</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">145.0 NM CRITICAL</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+<!-- Team 05 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-005</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Obsidian_Lab</h2>
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 text-[10px] font-mono tracking-widest border border-secondary-container/20">STATUS: READY</span>
+</div>
+<div class="grid grid-cols-3 gap-2 aspect-[16/7]">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A shelf of high-performance racing tires stacked in a dimly lit warehouse with technical labels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy5lgNFf9eNQrjLnZySnuOX5m_pbtigR0kxBhvFHU45ZS7R39vMYg_Xg20OFbRAjLt-TRghyd_Tmauq48Xq_SEevAQAjDN-ovXur5IcbOmQTaOIjS-RdcvEyjdg-bUTflzRYqDabKZbzqxM7Km1Kei9oXMzFKXasKgGaPMHYOBj-wX_b_6NW1-bw5xobY8IuEDvYu6gBueNFGjFcAe_KWOSVMwJeu3WBMHhcju6DJygUpK8Q40sqCoizyIyNYCWMN1mogMjm2Vdlk"/>
+<div class="col-span-2 bg-surface-container-high/50 flex items-center justify-center border border-outline-variant/10">
+<span class="font-mono text-[10px] uppercase text-outline">Telemetry_Sync_Active</span>
+</div>
+</div>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">+0.01° NOMINAL</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">98.2 NM @ 7.5K RPM</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+<!-- Team 06 -->
+<section class="glass-panel p-8 flex flex-col gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 font-mono text-[10px] text-outline-variant">ID: SL-ENG-006</div>
+<div class="flex justify-between items-start">
+<h2 class="font-interface text-2xl text-primary uppercase">Cortex_Racing</h2>
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 text-[10px] font-mono tracking-widest border border-secondary-container/20">STATUS: TESTING</span>
+</div>
+<img class="w-full aspect-[21/9] object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Motion blur of a high performance kart racing through a dark neon lit circuit at high speed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjFaMEZCwVSRQIgGWKnfTwrTH2fXIJ8NUxHcrhqrSfg8nvOAfbx6EfWCpI7HEozkYb-Oj8oVp9P3H7bVqVY1LZp44uh5xXGPxkyID2OW5eGyBWBFrpOr3m5oWBmuT-xGbJMQ-YG-szfMVqBIx5z7KO1nxdwRJdJh2PAcASsJwGBJxK1CsA45-AUyCQqxEbHRq4sSQ-5zUzRGdz69_mcPdEGAXTH3dm0d92uuLkXSF1WVH8DN1RmzYR155Iz5y6lNSLPyqs0Hytb9U"/>
+<!-- Logbook -->
+<div class="bg-surface-container-lowest p-4 font-mono text-xs text-on-surface/70 space-y-3">
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[TOE_ADJUSTMENT]</span>
+<span class="text-primary">-0.05° AGGRESSIVE</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span>[ENGINE_TORQUE]</span>
+<span class="text-secondary-container">105.4 NM @ 8.0K RPM</span>
+</div>
+</div>
+<button class="mt-auto w-full py-4 bg-primary-container text-on-primary-fixed font-mono font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(240,208,128,0.3)] transition-all active:scale-[0.98]">
+                    START ENGINE
+                </button>
+</section>
+</div>
+</main>
+<!-- Side Drawer (Predicted Component) -->
+<aside class="fixed right-0 top-0 h-full w-80 bg-neutral-950/95 backdrop-blur-2xl shadow-[-10px_0_30px_rgba(0,0,0,0.8)] z-[110] transform translate-x-full transition-transform duration-500 ease-out hidden lg:flex flex-col">
+<div class="p-8 flex flex-col h-full">
+<div class="flex items-center gap-4 mb-12">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">engineering</span>
+</div>
+<div>
+<div class="font-['Cinzel'] text-yellow-200 text-lg uppercase leading-none">Architect of Asphalt</div>
+<div class="font-['Space_Mono'] text-[10px] text-neutral-500 uppercase mt-1">Level 99 Machinist</div>
+</div>
+</div>
+<nav class="space-y-2 flex-grow">
+<a class="flex items-center gap-4 p-4 bg-yellow-400/10 text-yellow-400 border-r-2 border-yellow-400 font-['Space_Mono'] text-sm uppercase tracking-tighter transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                    Telemetry Hub
+                </a>
+<a class="flex items-center gap-4 p-4 text-neutral-500 hover:text-neutral-200 font-['Space_Mono'] text-sm uppercase tracking-tighter hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+                    Celestial Circuits
+                </a>
+<a class="flex items-center gap-4 p-4 text-neutral-500 hover:text-neutral-200 font-['Space_Mono'] text-sm uppercase tracking-tighter hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+                    Alchemical Tuning
+                </a>
+<a class="flex items-center gap-4 p-4 text-neutral-500 hover:text-neutral-200 font-['Space_Mono'] text-sm uppercase tracking-tighter hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+                    Archived Races
+                </a>
+</nav>
+<div class="mt-auto pt-8 border-t border-outline-variant/10">
+<div class="font-['Space_Mono'] text-[10px] text-primary tracking-widest mb-2">SYSTEM: ONLINE</div>
+<div class="w-full h-1 bg-surface-container-highest overflow-hidden">
+<div class="w-1/2 h-full bg-secondary-container"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Footer -->
+<footer class="bg-black/90 w-full border-t border-cyan-900/30 grid grid-cols-1 md:grid-cols-2 gap-4 px-8 py-12 w-full mt-auto">
+<div>
+<div class="font-['Space_Mono'] text-[10px] leading-relaxed text-cyan-400">© 2144 CE SIERRALUNA ENGINEERING // TERMINAL_V4.0</div>
+</div>
+<div class="flex md:justify-end gap-8 font-['Space_Mono'] text-[10px] text-neutral-600">
+<a class="hover:text-yellow-200 transition-colors uppercase" href="#">ROOT</a>
+<a class="hover:text-yellow-200 transition-colors uppercase" href="#">OVERRIDE</a>
+<a class="hover:text-yellow-200 transition-colors uppercase" href="#">VOID_NULL</a>
+</div>
+</footer>
+</body></html>

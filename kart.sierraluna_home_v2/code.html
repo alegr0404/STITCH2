@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&amp;family=Cinzel:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Space+Grotesk:wght@300..700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#353534",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary-container": "#00616d",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#595b5b",
+                        "on-primary-fixed-variant": "#594400",
+                        "on-primary": "#3e2e00",
+                        "tertiary": "#efefef",
+                        "secondary-container": "#00e3fd",
+                        "inverse-primary": "#735b17",
+                        "primary-fixed": "#ffdf92",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#4c4639",
+                        "on-background": "#e5e2e1",
+                        "tertiary-container": "#d3d3d3",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface": "#131313",
+                        "surface-bright": "#393939",
+                        "on-secondary-fixed": "#001f24",
+                        "background": "#131313",
+                        "primary-fixed-dim": "#e2c375",
+                        "primary-container": "#f0d080",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface-variant": "#cfc5b4",
+                        "on-secondary": "#00363d",
+                        "surface-tint": "#e2c375",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "primary": "#ffeeca",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "secondary": "#bdf4ff",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#00daf3",
+                        "outline": "#989080",
+                        "on-tertiary": "#2f3131",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-dim": "#131313",
+                        "on-primary-container": "#6f5813",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Cinzel Decorative"],
+                        "body": ["Newsreader"],
+                        "label": ["Space Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .starfield {
+            background-image: radial-gradient(1px 1px at 25px 5px, white, rgba(255, 255, 255, 0)),
+                              radial-gradient(1px 1px at 50px 100px, white, rgba(255, 255, 255, 0)),
+                              radial-gradient(1px 1px at 125px 150px, white, rgba(255, 255, 255, 0)),
+                              radial-gradient(1px 1px at 200px 50px, white, rgba(255, 255, 255, 0));
+            background-size: 250px 250px;
+        }
+        .glass-card {
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(240, 208, 128, 0.1);
+            border-left: 1px solid rgba(240, 208, 128, 0.1);
+        }
+        .spinning-ring {
+            border: 1px solid rgba(240, 208, 128, 0.2);
+            border-radius: 50%;
+            position: absolute;
+            animation: spin linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .bento-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(0, 227, 253, 0.2);
+        }
+        .custom-scroll-progress {
+            height: 2px;
+            background: linear-gradient(to right, #f0d080, #00e3fd);
+            width: 35%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container font-body overflow-x-hidden">
+<!-- Starfield Texture Overlay -->
+<div class="fixed inset-0 pointer-events-none opacity-10 starfield z-0"></div>
+<!-- Top Navigation Shell -->
+<nav class="sticky top-0 z-[100] w-full bg-neutral-900/60 backdrop-blur-xl border-b border-yellow-500/10 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-gradient-to-r after:from-yellow-400 after:to-cyan-400 flex justify-between items-center px-6 py-4 shadow-2xl shadow-black/50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-yellow-200" data-icon="menu_open">menu_open</span>
+<span class="text-2xl font-black text-yellow-400 drop-shadow-[0_0_8px_rgba(240,208,128,0.4)] font-['Cinzel_Decorative'] uppercase tracking-widest">KART.SIERRALUNA</span>
+</div>
+<div class="hidden md:flex gap-8 font-['Space_Mono'] text-xs tracking-tighter">
+<a class="text-yellow-400 font-bold hover:text-cyan-400 transition-colors duration-300" href="#">TELEMETRY</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">CIRCUITS</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">TUNING</a>
+<a class="text-neutral-400 hover:text-cyan-400 transition-colors duration-300" href="#">ARCHIVE</a>
+</div>
+<div class="flex items-center gap-4 text-yellow-200">
+<span class="font-['Space_Mono'] text-[10px] tracking-widest">A- A A+</span>
+<button class="material-symbols-outlined" data-icon="settings">settings</button>
+</div>
+<!-- Scroll Progress Simulation -->
+<div class="absolute bottom-0 left-0 custom-scroll-progress"></div>
+</nav>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center opacity-20">
+<div class="spinning-ring w-[40rem] h-[40rem]" style="animation-duration: 20s"></div>
+<div class="spinning-ring w-[30rem] h-[30rem]" style="animation-duration: 15s; border-color: rgba(0, 227, 253, 0.1);"></div>
+<div class="spinning-ring w-[20rem] h-[20rem]" style="animation-duration: 10s"></div>
+</div>
+<div class="text-center max-w-4xl relative z-20">
+<h1 class="font-headline text-5xl md:text-8xl font-black text-primary mb-6 tracking-tighter drop-shadow-2xl">
+                    KART.SIERRALUNA
+                </h1>
+<p class="font-['Space_Mono'] text-secondary-container text-sm md:text-lg uppercase tracking-[0.5em] mb-12">
+                    // TRANSCENDENTAL VELOCITY ENGINEERING //
+                </p>
+<div class="flex flex-wrap justify-center gap-6">
+<button class="px-8 py-3 bg-primary-container text-on-primary-fixed font-label uppercase text-sm font-bold hover:shadow-[0_0_20px_rgba(240,208,128,0.4)] transition-all">
+                        INITIATE SEQUENCE
+                    </button>
+<button class="px-8 py-3 glass-card bg-surface-container/40 border border-primary/20 text-primary font-label uppercase text-sm hover:bg-surface-container-high/60 transition-all">
+                        VIEW SCHEMATICS
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+<span class="font-label text-[10px] tracking-widest">SCROLL TO CALIBRATE</span>
+<span class="material-symbols-outlined animate-bounce" data-icon="expand_more">expand_more</span>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 min-h-[800px]">
+<!-- Large Feature: Chassis Tech -->
+<div class="md:col-span-2 md:row-span-2 glass-card bg-surface-container/60 p-8 bento-item transition-all duration-500 flex flex-col justify-end group overflow-hidden relative">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30 group-hover:scale-105 transition-transform duration-700" data-alt="high-tech titanium kart chassis with glowing fiber-optic sensors and intricate alchemical engravings in a dark futuristic workshop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACIGdXfw6yU3I6pUkUg8l4eD-i6cWV_hXoNOcYlaI12co2u-a8tHibl8d5J95G5FdQQLUJM98mPeEY_F1t1vl9wLgSk02TrrhZOZlYRVeS_0_lokSABAIGa9uh5mfwbwHQ0LlvZsH5bd0bxVT6aWZhj_kgq4DpJ6BE5UqezVZoPDpBlycfrkF-ELGEWu3q1qANMfcjMJ37QvleNOh_OFQw9h7_X3HccmI4Uh4Vj65mI-KLccZ2MDZOtJf97AtXuA4soR9isGphnq8"/>
+<div class="relative z-10">
+<span class="font-label text-secondary text-xs uppercase tracking-widest mb-2 block">Structural Integrity</span>
+<h3 class="font-headline text-3xl text-primary mb-4">ALCHEMICAL ALLOY V4</h3>
+<p class="text-on-surface-variant max-w-sm mb-6 font-body leading-relaxed">Our proprietary chassis utilizes molecularly bonded carbon-titanium lattices forged in zero-gravity environments.</p>
+<span class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Telemetry Hub -->
+<div class="md:col-span-2 glass-card bg-surface-container-highest/40 p-8 bento-item transition-all duration-500 relative group">
+<div class="flex justify-between items-start mb-8">
+<div>
+<span class="font-label text-secondary-container text-xs uppercase tracking-widest mb-2 block">Real-time Data</span>
+<h3 class="font-headline text-2xl text-on-surface">TELEMETRY HUB</h3>
+</div>
+<span class="material-symbols-outlined text-secondary-container" data-icon="analytics" data-weight="fill" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div class="flex gap-4">
+<div class="h-1 w-full bg-neutral-800 overflow-hidden">
+<div class="h-full bg-secondary-container w-3/4"></div>
+</div>
+<span class="font-label text-[10px] text-secondary-container">98% OPTIMIZED</span>
+</div>
+</div>
+<!-- Celestial Circuits -->
+<div class="glass-card bg-surface-container/60 p-6 bento-item transition-all duration-500 flex flex-col items-center justify-center text-center group">
+<span class="material-symbols-outlined text-yellow-200 text-4xl mb-4 group-hover:rotate-180 transition-transform duration-1000" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="font-headline text-lg text-primary">CELESTIAL CIRCUITS</h4>
+</div>
+<!-- Archive -->
+<div class="glass-card bg-surface-container/60 p-6 bento-item transition-all duration-500 flex flex-col items-center justify-center text-center group">
+<span class="material-symbols-outlined text-neutral-400 text-4xl mb-4" data-icon="history_edu">history_edu</span>
+<h4 class="font-headline text-lg text-neutral-200 uppercase tracking-tighter">ARCHIVE</h4>
+</div>
+</div>
+</section>
+<!-- Project Presentation: Kart Assembly -->
+<section class="max-w-7xl mx-auto px-6 py-24 border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row gap-16 items-center">
+<div class="w-full md:w-1/2 relative">
+<div class="aspect-square glass-card overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Precision robotic arms assembling a high-performance racing kart with sparks and golden light rays in a dark minimalist factory" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_9SjsXBbZ65SGyABjGbqveB_-sEz7Aw4G4cPN349l4VIBYViQYKJSX597BNf8O90H2gx0XvXGUc4a-Ppyp2U8rTzlrUl6HjwjoS2puG2UqmGLJg3IRWC-inghMvS3Xyr56rV4S0int23-Y2a4PyowRc-JxCTC_dz0-nvunvzQSS1A95_1ar_QktfQ7b0BkMwLyP7NGz2z5XH7PU49hrDODJaHgOY3fjWn0L6gxoBu2yjrjR5-7odxnFjjOdyicqERfa9V-BogElQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
+</div>
+<div class="absolute -bottom-6 -right-6 glass-card bg-primary-container p-6 text-on-primary-fixed shadow-2xl">
+<p class="font-label font-bold text-2xl">0.02ms</p>
+<p class="font-label text-[10px] uppercase">Response Latency</p>
+</div>
+</div>
+<div class="w-full md:w-1/2">
+<h2 class="font-headline text-4xl md:text-5xl text-primary mb-8 leading-tight">THE ART OF THE <br/>ASPHALT RITUAL</h2>
+<div class="space-y-6 text-on-surface-variant font-body text-lg leading-relaxed italic">
+<p>At SIERRALUNA, we don't just build karts. We forge mechanical sigils that channel raw kinetic energy through the driver's intent. Every nut, bolt, and sensor is placed with ritualistic precision.</p>
+<p>The assembly process involves alchemical tuning—a proprietary method where engine harmonics are synchronized with the pilot's physiological rhythm, creating a feedback loop of pure performance.</p>
+</div>
+<div class="mt-12 grid grid-cols-2 gap-8 border-t border-outline-variant/20 pt-8">
+<div>
+<span class="font-label text-secondary text-xs uppercase tracking-widest block mb-2">Drive System</span>
+<span class="text-on-surface font-headline text-xl">Flux Induction</span>
+</div>
+<div>
+<span class="font-label text-secondary text-xs uppercase tracking-widest block mb-2">Weight Balance</span>
+<span class="text-on-surface font-headline text-xl">49/51 Neutral</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Drawer (Side Panel) -->
+<aside class="fixed right-0 top-0 h-full w-80 bg-neutral-950/95 backdrop-blur-2xl z-[150] shadow-[-10px_0_30px_rgba(0,0,0,0.8)] border-l border-yellow-500/10 flex flex-col transform translate-x-full md:translate-x-0 hidden md:flex">
+<div class="p-8 border-b border-white/5">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 glass-card bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Mysterious high-tech helmet profile with glowing yellow visor and carbon fiber textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn1_NhPHCu6Kl0rD9WNbTAFNz0McNZfvUgmDB_GSDNrb4-1blcNRyk8Iw5rvy_r-k7GYOXd3ZjV5aUI-Y2ubrm7QYyf7i85pL9UiLYrKdjOaDzhWtDEw1X7FBlxtnI8fYnIBTLfgqVB6RoKeJcFCdDbmPTfmXxl_kQFzoXnbsY8j6yTeJ1JcJKdZP3D-1lLR7effcgbDGXOfownRcBS_jXjHipxdZVJF3tmBB06D8YgLkzeEFpIrmx9LNgOwi9-az83aMBTuNrt70"/>
+</div>
+<div>
+<h5 class="text-yellow-200 font-headline text-sm uppercase">Architect of Asphalt</h5>
+<p class="font-label text-[10px] text-neutral-500 uppercase">Level 99 Machinist</p>
+</div>
+</div>
+<div class="bg-yellow-400/5 px-3 py-1 inline-block border border-yellow-400/20">
+<span class="font-label text-[9px] text-yellow-400 tracking-[0.2em]">SYSTEM: ONLINE</span>
+</div>
+</div>
+<nav class="flex-1 py-8">
+<div class="px-6 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-yellow-400/10 text-yellow-400 border-r-2 border-yellow-400 font-['Space_Mono'] text-sm uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Telemetry Hub
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-all font-['Space_Mono'] text-sm uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                    Celestial Circuits
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-all font-['Space_Mono'] text-sm uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                    Alchemical Tuning
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-all font-['Space_Mono'] text-sm uppercase tracking-tighter" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+                    Archived Races
+                </a>
+</div>
+</nav>
+<div class="p-8 border-t border-white/5">
+<div class="glass-card bg-surface-container-low p-4">
+<p class="font-label text-[10px] text-secondary mb-2 uppercase">Core Temp</p>
+<div class="text-2xl font-['Space_Mono'] text-on-surface">340.2 K</div>
+</div>
+</div>
+</aside>
+<!-- Footer Shell -->
+<footer class="relative z-10 w-full bg-black/90 border-t border-cyan-900/30 grid grid-cols-1 md:grid-cols-2 gap-4 px-8 py-12 mt-auto">
+<div class="flex flex-col justify-center">
+<p class="font-['Space_Mono'] text-[10px] leading-relaxed text-cyan-400 uppercase">© 2144 CE SIERRALUNA ENGINEERING // TERMINAL_V4.0</p>
+<div class="flex gap-6 mt-4">
+<a class="font-['Space_Mono'] text-[10px] text-cyan-400 underline underline-offset-4 hover:text-yellow-200 transition-colors uppercase" href="#">ROOT</a>
+<a class="font-['Space_Mono'] text-[10px] text-neutral-600 hover:text-yellow-200 transition-colors uppercase" href="#">OVERRIDE</a>
+<a class="font-['Space_Mono'] text-[10px] text-neutral-600 hover:text-yellow-200 transition-colors uppercase" href="#">VOID_NULL</a>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end justify-center">
+<div class="flex gap-4">
+<div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-cyan-400/40"></div>
+<div class="w-2 h-2 rounded-full bg-cyan-400/20"></div>
+</div>
+<p class="font-['Space_Mono'] text-[9px] text-neutral-500 mt-2 uppercase">Signal Strength: Optimal</p>
+</div>
+</footer>
+</body></html>

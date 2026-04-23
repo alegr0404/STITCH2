@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&amp;family=Cinzel:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72@200..800&amp;family=Space+Mono:wght@400;700&amp;family=Space+Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "outline-variant": "#4c4639",
+                    "primary": "#ffeeca",
+                    "tertiary-fixed": "#e2e2e2",
+                    "outline": "#989080",
+                    "surface-dim": "#131313",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary": "#2f3131",
+                    "surface-container-high": "#2a2a2a",
+                    "on-secondary-container": "#00616d",
+                    "surface-tint": "#e2c375",
+                    "primary-container": "#f0d080",
+                    "inverse-surface": "#e5e2e1",
+                    "inverse-primary": "#735b17",
+                    "on-secondary": "#00363d",
+                    "surface-variant": "#353534",
+                    "on-primary-fixed-variant": "#594400",
+                    "on-primary": "#3e2e00",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#9cf0ff",
+                    "tertiary": "#efefef",
+                    "secondary": "#bdf4ff",
+                    "surface-container": "#201f1f",
+                    "on-error": "#690005",
+                    "primary-fixed": "#ffdf92",
+                    "primary-fixed-dim": "#e2c375",
+                    "on-secondary-fixed-variant": "#004f58",
+                    "on-primary-container": "#6f5813",
+                    "on-background": "#e5e2e1",
+                    "tertiary-container": "#d3d3d3",
+                    "surface-bright": "#393939",
+                    "secondary-container": "#00e3fd",
+                    "on-surface-variant": "#cfc5b4",
+                    "secondary-fixed-dim": "#00daf3",
+                    "on-tertiary-container": "#595b5b",
+                    "error": "#ffb4ab",
+                    "surface": "#131313",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary-fixed": "#241a00",
+                    "on-secondary-fixed": "#001f24",
+                    "background": "#131313",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "surface-container-highest": "#353534",
+                    "surface-container-lowest": "#0e0e0e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Cinzel Decorative"],
+                    "title": ["Cinzel"],
+                    "body": ["Newsreader"],
+                    "label": ["Space Mono"],
+                    "data": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>body {
+    background-color: #131313;
+    background-image: radial-gradient(circle at 50% 50%, rgba(240, 208, 128, 0.03) 0%, transparent 70%);
+    background-attachment: fixed
+    }
+.starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDS8rM7GCFEYsYN6TzbiTnlxFQ9DLEej6qpwDrz5_DsbfradG9sUDj91gaMM0pTXOYRZ3VxAdiewvx5KsXB1Sz1UOdGnjoBivH1sErARCQEf07h1lj-TFR7H1q5xm-kwfyg4VkmGDKq7Slrg1xCPq8Db7-e6vwZjrOyVPq9_Nu7-HHZtG5VFWxZW7wR3KeRl8726zSltFsbZ4tYqvxfSwySsjNKblw5ixZE9b3YKrNGi5GbzMV3vgtkukUC5szQ71vkfF9RDGkhKAg);
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0
+    }
+.glass-panel {
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(240, 208, 128, 0.1);
+    border-left: 1px solid rgba(240, 208, 128, 0.1)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.terminal-scroll::-webkit-scrollbar {
+    width: 4px
+    }
+.terminal-scroll::-webkit-scrollbar-track {
+    background: transparent
+    }
+.terminal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 227, 253, 0.2)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface font-body overflow-x-hidden">
+<div class="starfield"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-[#f0d080]/10 flex justify-between items-center px-6 h-20 shadow-[0_0_15px_rgba(240,208,128,0.05)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#f0d080] text-2xl" data-icon="menu">menu</span>
+<h1 class="text-xl font-bold tracking-tighter text-[#f0d080] font-headline">KART.SIERRALUNA</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-title uppercase tracking-widest text-sm">
+<a class="text-[#e5e2e1]/60 hover:text-[#00e3fd] transition-colors duration-300" href="#">Home</a>
+<a class="text-[#e5e2e1]/60 hover:text-[#00e3fd] transition-colors duration-300" href="#">Project</a>
+<a class="text-[#e5e2e1]/60 hover:text-[#00e3fd] transition-colors duration-300" href="#">Teams</a>
+<a class="text-[#f0d080] border-b-2 border-[#f0d080] py-1" href="#">Ranking</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="font-label text-[#f0d080] text-xs px-2 py-1 border border-[#f0d080]/30 rounded">A+</span>
+<span class="material-symbols-outlined text-[#f0d080] cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</header>
+<main class="relative z-10 pt-32 pb-48 px-6 max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-16">
+<h2 class="font-headline text-5xl md:text-7xl mb-4 text-[#f0d080] tracking-tight">Technical Ranking</h2>
+<div class="flex items-center gap-4">
+<div class="h-[1px] flex-grow bg-gradient-to-r from-[#f0d080]/40 to-transparent"></div>
+<span class="font-label text-xs tracking-[0.3em] text-secondary">CIRCUIT_LOG_V.09</span>
+</div>
+</section>
+<!-- Podium / Top 3 -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 items-end">
+<!-- Silver -->
+<div class="order-2 md:order-1 glass-panel bg-surface-container/60 p-8 rounded-lg border-b-4 border-slate-400/30 transform hover:-translate-y-2 transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-4xl text-slate-300" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label text-slate-300 text-xs uppercase tracking-tighter">Rank 02</span>
+</div>
+<img class="w-full h-48 object-cover rounded mb-6 grayscale opacity-80" data-alt="Futuristic chrome formula race car parked in a dark hangar with neon blue accent lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLwiR15aXK3KSXdNC4pmSE2CehACcs9Cf_OSnFopjJtklYbqzD9gbQozvV7I4iA0DvfgQVPd9J7XbBQc8t46sIepXoqgLtdM-3w5o_8Xk9VQVyEpt9cRlrazPyRCTPEr0YezPSn9KGN3D_HlUhJBI4cu3PKyJlpw-ZNMom_DPR-DEo8dTukPo27ZANt1xouXO3-DwEXUnC-hpts1AjWYiBEYcyOuHH4VnjcXyGbqAoWwl-YZ43C-ypbE9BH-1bySTTtMX0sX59ArQ"/>
+<h3 class="font-title text-2xl text-on-surface mb-1">AETHER_REACH</h3>
+<p class="font-label text-xs text-secondary mb-4">ENGINEERING EFFICIENCY: 94.2%</p>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-slate-400 h-full w-[94.2%]"></div>
+</div>
+</div>
+<!-- Gold -->
+<div class="order-1 md:order-2 glass-panel bg-surface-container-highest/80 p-10 rounded-lg border-b-8 border-[#f0d080]/60 transform hover:-translate-y-4 transition-transform duration-500 scale-105 shadow-[0_0_40px_rgba(240,208,128,0.1)]">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-6xl text-[#f0d080]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label text-[#f0d080] text-xs uppercase tracking-[0.2em] font-bold">Absolute Apex</span>
+</div>
+<img class="w-full h-64 object-cover rounded mb-6 border border-[#f0d080]/20" data-alt="Close up of a golden prototype engine block with intricate details and glowing circuitry under warm yellow lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5ZdRo32FcAlSBNwfvFIKDHKDcitlXi0TF2063uj2r4xZ7U_xW1z4awOlGxCLAzLcNN8fjakMBOfL4asBAxYsY39eTxN4I2lN8KKC5mjfdDpVqkE-AU1ikvlCKCE2WLSEi1OFVYHNN2YDOfGnWFt9UpoR6ykuaBo8cBkLEGc7trOaWEt-QcfhVVZhq-HPL0w5NlaSUmLCsVqifv6R1E9u3XylNBu3kZv2MD_Yxyl0_XnAhgqIgWcTUPJ0EW-fp8zKErk3sWT7WY9g"/>
+<h3 class="font-headline text-3xl text-[#f0d080] mb-2">SIERRALUNA_PRIME</h3>
+<p class="font-label text-sm text-primary mb-6">ASSEMBLY VELOCITY: 98.9%</p>
+<div class="w-full bg-surface-container-lowest h-2 rounded-full overflow-hidden mb-2">
+<div class="bg-gradient-to-r from-[#f0d080] to-[#ffeeca] h-full w-[98.9%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label text-[#f0d080]/60">
+<span>SECTOR_01_PASS</span>
+<span>SECTOR_02_PASS</span>
+</div>
+</div>
+<!-- Bronze -->
+<div class="order-3 md:order-3 glass-panel bg-surface-container/60 p-8 rounded-lg border-b-4 border-[#cd7f32]/30 transform hover:-translate-y-2 transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-4xl text-[#cd7f32]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="font-label text-[#cd7f32] text-xs uppercase tracking-tighter">Rank 03</span>
+</div>
+<img class="w-full h-48 object-cover rounded mb-6 sepia opacity-70" data-alt="Professional mechanic working on a high-tech carbon fiber racing chassis in a dimly lit garage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwiyc9Uda8Zm4Sh7-oFCdlGfDgJWj336Apczk15_gv10sbiA90cdHup-hDmZYEQMxbEhAGG6q_YkGwhu7x5OyeMiLJf66KWrbrfLE_AZuXBU7zxY0agtFmZkpENxcgwihyL9KhrPm-xmvkNvjc3ZgVMPkQtFoZyOfB-5aA3SSrlIl6uWMEHQ28FjysKpPvItaoHItCFGD8xUMlE-cSpxQY0P9D8Jy2dHMJK697PeWDR2xXcOJE2a06eYrIqwp7pxjHlt04ObCQnkI"/>
+<h3 class="font-title text-2xl text-on-surface mb-1">VOID_TRACKER</h3>
+<p class="font-label text-xs text-secondary mb-4">ENGINEERING EFFICIENCY: 89.7%</p>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#cd7f32] h-full w-[89.7%]"></div>
+</div>
+</div>
+</div>
+<!-- Leaderboard Table -->
+<div class="glass-panel bg-surface-container-lowest/50 rounded-xl overflow-hidden mb-24 border border-outline-variant/10">
+<div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+<h4 class="font-title text-xl tracking-widest">Global Telemetry Ranking</h4>
+<div class="flex gap-4 font-label text-xs">
+<span class="text-secondary">ACTIVE_DRIVERS: 42</span>
+<span class="text-outline-variant">|</span>
+<span class="text-primary">LAST_SYNC: 0.04s AGO</span>
+</div>
+</div>
+<table class="w-full text-left font-data border-collapse">
+<thead class="font-label text-[10px] uppercase tracking-widest text-outline-variant border-b border-outline-variant/10 bg-black/20">
+<tr>
+<th class="py-4 px-6">ID_KEY</th>
+<th class="py-4 px-6">CONTRACTOR</th>
+<th class="py-4 px-6">CORE_STABILITY</th>
+<th class="py-4 px-6">ASSEMBLY_PROGRESS</th>
+<th class="py-4 px-6 text-right">SCORE</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="hover:bg-primary/5 transition-colors border-b border-outline-variant/5 group">
+<td class="py-5 px-6 font-label text-xs text-outline-variant group-hover:text-primary">#04</td>
+<td class="py-5 px-6 font-title text-lg">VALKYRIE_ZERO</td>
+<td class="py-5 px-6">
+<div class="flex gap-1">
+<div class="w-4 h-1 bg-secondary shadow-[0_0_5px_#00e3fd]"></div>
+<div class="w-4 h-1 bg-secondary shadow-[0_0_5px_#00e3fd]"></div>
+<div class="w-4 h-1 bg-secondary/30"></div>
+</div>
+</td>
+<td class="py-5 px-6 min-w-[200px]">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary w-[76%] h-full"></div>
+</div>
+<span class="text-[10px] text-secondary">76%</span>
+</div>
+</td>
+<td class="py-5 px-6 text-right font-label text-primary">18,920</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors border-b border-outline-variant/5 group">
+<td class="py-5 px-6 font-label text-xs text-outline-variant group-hover:text-primary">#05</td>
+<td class="py-5 px-6 font-title text-lg">NEBULA_RUNNER</td>
+<td class="py-5 px-6">
+<div class="flex gap-1">
+<div class="w-4 h-1 bg-secondary shadow-[0_0_5px_#00e3fd]"></div>
+<div class="w-4 h-1 bg-secondary shadow-[0_0_5px_#00e3fd]"></div>
+<div class="w-4 h-1 bg-secondary shadow-[0_0_5px_#00e3fd]"></div>
+</div>
+</td>
+<td class="py-5 px-6 min-w-[200px]">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary w-[62%] h-full"></div>
+</div>
+<span class="text-[10px] text-secondary">62%</span>
+</div>
+</td>
+<td class="py-5 px-6 text-right font-label text-primary">17,450</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors border-b border-outline-variant/5 group">
+<td class="py-5 px-6 font-label text-xs text-outline-variant group-hover:text-primary">#06</td>
+<td class="py-5 px-6 font-title text-lg">GHOST_GEAR_CORP</td>
+<td class="py-5 px-6">
+<div class="flex gap-1">
+<div class="w-4 h-1 bg-error shadow-[0_0_5px_#ffb4ab]"></div>
+<div class="w-4 h-1 bg-surface-container-high"></div>
+<div class="w-4 h-1 bg-surface-container-high"></div>
+</div>
+</td>
+<td class="py-5 px-6 min-w-[200px]">
+<div class="flex items-center gap-3">
+<div class="flex-grow bg-surface-container-high h-1 rounded-full overflow-hidden">
+<div class="bg-secondary w-[44%] h-full"></div>
+</div>
+<span class="text-[10px] text-secondary">44%</span>
+</div>
+</td>
+<td class="py-5 px-6 text-right font-label text-primary">12,110</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Terminal Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-8">
+<div class="bg-[#0e0e0e] border border-[#00e3fd]/20 rounded-lg overflow-hidden shadow-[0_0_20px_rgba(0,227,253,0.05)]">
+<div class="bg-[#1c1b1b] px-4 py-2 border-b border-[#00e3fd]/20 flex justify-between items-center">
+<div class="flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-error/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/50"></div>
+</div>
+<span class="font-label text-[10px] tracking-widest text-[#00e3fd]">SYSTEM_COMMAND_INTERFACE</span>
+<span class="material-symbols-outlined text-xs text-[#00e3fd]" data-icon="terminal">terminal</span>
+</div>
+<div class="p-6 font-label text-xs terminal-scroll max-h-[300px] overflow-y-auto leading-relaxed">
+<p class="text-secondary/60 mb-1">[SYSTEM] INITIATING BOOT SEQUENCE...</p>
+<p class="text-secondary/60 mb-1">[INFO] CONNECTING TO SIERRALUNA_SATELLITE_HUB...</p>
+<p class="text-[#f0d080] mb-1">[AUTH] CREDENTIALS VERIFIED: ARCHITECT_LEVEL_09</p>
+<p class="text-[#e5e2e1]/40 mb-1">------------------------------------------</p>
+<p class="text-secondary mb-1">&gt;&gt; FETCHING LIVE TELEMETRY_STREAM...</p>
+<p class="text-on-surface mb-1">SIERRALUNA_PRIME: RPM [12,400] | TEMP [84C] | STATUS: OPTIMAL</p>
+<p class="text-on-surface mb-1">AETHER_REACH: RPM [11,800] | TEMP [92C] | STATUS: CAUTION</p>
+<p class="text-error mb-1">[CRITICAL] VOID_TRACKER: PRESSURE_DROP SECTOR_04</p>
+<p class="text-secondary mb-1">&gt;&gt; SYSTEM LOGS UPDATED [TIMESTAMP: 23:44:12]</p>
+<p class="text-on-surface/80 flex items-center gap-2">
+<span class="text-secondary animate-pulse">&gt;</span>
+<span class="bg-secondary/20 border-b border-secondary animate-blink">_</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="glass-panel bg-surface-container/40 p-6 rounded-lg border border-primary/5">
+<h5 class="font-label text-[10px] text-primary tracking-[0.2em] mb-4">TOTAL_ENGINEERING_HOURS</h5>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-headline text-on-surface">1,402</span>
+<span class="text-primary text-xs font-label mb-1">H:M:S</span>
+</div>
+</div>
+<div class="glass-panel bg-surface-container/40 p-6 rounded-lg border border-primary/5">
+<h5 class="font-label text-[10px] text-secondary tracking-[0.2em] mb-4">CURRENT_SYSTEM_STABILITY</h5>
+<div class="relative pt-1">
+<div class="overflow-hidden h-1 mb-4 text-xs flex rounded bg-surface-container-lowest">
+<div class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-secondary" style="width:98%"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label text-outline-variant">
+<span>RELIABILITY_INDEX</span>
+<span class="text-secondary">98.4%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- NavigationDrawer (Suppressed based on context but defined if needed in layout) -->
+<aside class="fixed right-0 h-screen w-80 z-[60] bg-[#131313]/90 backdrop-blur-2xl border-l border-[#f0d080]/10 flex flex-col p-6 gap-4 translate-x-full transition-transform duration-500" id="drawer">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full border border-[#f0d080]/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a focused male engineer in professional futuristic gear" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyZHoTIZV_UpXpftSTS0doRdpPVDlI2GXovZXI8XCYjFRR6dGqrL4S18jGrPe1pCPBm6HXFJyKbyL58HxiCTlDeD69oti0KXRt00OykaBbdVFPTf31QM_GtQiYoa9tLTATgS2Kqx3-VZW0wlUvScEE3_Gp3truqFBfuprW2LLDm5U0Q6AGfPgtOOk-VjeZDTcdwxJ8d8rsxz9MXd_4ca3tGa4YB5QlAQAcIseJxpaQoz_5NreV4Mqi5hnTJS2hCP0sO5scioZl4mo"/>
+</div>
+<div>
+<h4 class="font-title text-sm text-[#f0d080]">Architect of Asphalt</h4>
+<p class="font-label text-[10px] text-[#e5e2e1]/40 uppercase tracking-widest">Level 09</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 font-label text-sm">
+<a class="flex items-center gap-4 p-3 text-[#e5e2e1]/40 hover:bg-[#f0d080]/5 hover:text-[#f0d080] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#e5e2e1]/40 hover:bg-[#f0d080]/5 hover:text-[#f0d080] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Project</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#f0d080] bg-[#353534]/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span>Ranking</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#e5e2e1]/40 hover:bg-[#f0d080]/5 hover:text-[#f0d080] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Teams</span>
+</a>
+</nav>
+</aside>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] w-full py-4 border-t border-[#00e3fd]/20 flex flex-col md:flex-row justify-between items-center px-8 z-50">
+<div class="font-label text-xs uppercase tracking-widest text-[#e5e2e1]/30">
+            © 2024 <span class="text-[#f0d080] font-black">SIERRALUNA ENGINEERING</span>. TERMINAL ACTIVE.
+        </div>
+<div class="flex gap-8 mt-4 md:mt-0 font-label text-[10px] tracking-widest">
+<a class="text-[#e5e2e1]/30 hover:text-white transition-all" href="#">QUERIES</a>
+<a class="text-[#00e3fd] underline" href="#">SYSTEM_LOGS</a>
+<a class="text-[#e5e2e1]/30 hover:text-white transition-all" href="#">AUTH_KEY</a>
+</div>
+</footer>
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-black/60 backdrop-blur-xl border-t border-[#f0d080]/10 flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center text-[#e5e2e1]/40" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-label text-[8px] uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center text-[#f0d080]" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="leaderboard">leaderboard</span>
+<span class="font-label text-[8px] uppercase mt-1">Ranking</span>
+</a>
+<a class="flex flex-col items-center text-[#e5e2e1]/40" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span>
+<span class="font-label text-[8px] uppercase mt-1">Teams</span>
+</a>
+</nav>
+</body></html>
